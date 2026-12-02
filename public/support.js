@@ -87,7 +87,25 @@ async function operate(action, id, data = {}) {
   if (result.document !== undefined && typeof preview === 'function') preview(result.document, id);
   return result.message || 'Operation completed';
 }
+function bindAppearance() {
+  const picker = $('#appearance');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let preference = 'System';
+  try { preference = localStorage.getItem('appearance') || preference; } catch {}
+  if (['System','Light','Dark'].includes(preference)) picker.value = preference;
+  const update = () => {
+    const value = picker.value;
+    document.documentElement.dataset.theme = value === 'System' ? (system.matches ? 'dark' : 'light') : value.toLowerCase();
+  };
+  picker.onchange = () => {
+    try { localStorage.setItem('appearance', picker.value); } catch {}
+    update();
+  };
+  system.addEventListener('change', update);
+  update();
+}
 function bindWorkspace() {
+  bindAppearance();
   login.querySelector('form').onsubmit = event => {
     event.preventDefault();
     const form = event.currentTarget;

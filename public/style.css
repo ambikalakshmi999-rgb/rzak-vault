@@ -23,3 +23,11 @@ form label{display:grid;gap:.2rem;margin-bottom:.75rem} textarea{min-height:5rem
 @media(max-width:760px){#desk,.monitor,.evidence,.vault,.incident{grid-template-columns:1fr!important}.board{grid-template-columns:repeat(2,minmax(0,1fr))!important}.file{grid-template-columns:1fr!important}#folders button{display:inline-block!important;width:auto!important}}
 @media(max-width:410px){.board{grid-template-columns:1fr!important}}
 .vault{display:grid;grid-template-columns:190px 1fr;gap:1.5rem}#folders button{display:block;width:100%;text-align:left;margin-bottom:.5rem}.file{display:grid;grid-template-columns:1fr auto;gap:.7rem;padding:1rem 0;border-top:1px solid var(--line)}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.doc-title{font-family:Georgia,serif;font-size:1.2rem}
+
+.appearance{display:flex;align-items:center;gap:.4rem;font-size:.85rem}
+.appearance select{padding:.35rem}
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark] body{--ground:#141923;--paper:#202936;--ink:#edf0f3;--muted:#bbc6d2;--line:#526173}
+html[data-theme=dark] .lane,html[data-theme=dark] code,html[data-theme=dark] .ticket[aria-pressed=true]{background:#303c4d}
+html[data-theme=dark] .defect{background:var(--paper)}

@@ -11,7 +11,8 @@ const assert = require('node:assert/strict');
     await page.getByLabel('Username').fill('workspace-admin');
     await page.getByLabel('Password').fill(process.env.APP_PASSWORD);
     await page.getByRole('button',{name:'Sign in',exact:true}).click();
-    const slug = process.env.APP_SLUG;
+    await page.getByLabel('Appearance').selectOption('Light');
+    const slug = 'rzak-vault';
     if (slug === 'rzak-vault') {
       await page.getByRole('button',{name:'Encrypt new document'}).click();
       await page.getByLabel('Title',{exact:true}).fill('Local fixture — handover notes');
@@ -45,6 +46,8 @@ const assert = require('node:assert/strict');
     await page.screenshot({path:'docs/workflow.png',fullPage:true});
     if (await page.locator('dialog').isVisible()) await page.getByRole('button',{name:'Close dialog'}).click();
     await page.setViewportSize({width:390,height:844});
+    await page.getByLabel('Appearance').selectOption('Dark');
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),false,'Mobile layout overflow');
     await page.screenshot({path:'docs/mobile-workflow.png',fullPage:true});
     await page.getByRole('button',{name:'Sign out'}).click();
