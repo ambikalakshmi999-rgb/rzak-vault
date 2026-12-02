@@ -1,32 +1,13 @@
 # RZAK Vault
 
-Store encrypted text documents and grant or revoke read access for named accounts.
+A text-document explorer from RIZ × ALK26. An administrator encrypts a document, previews its text, and grants or revokes read access for an existing account. Use Access register to inspect grants or Activity log to review document events.
 
-**RIZ × ALK26** · Two minds. One vision.
+![Preview of an encrypted local test fixture](docs/workflow.png)
 
-![Desktop dashboard using labeled sample data](docs/dashboard.png)
+## Provision an owner and reader
 
-[Mobile dashboard](docs/mobile.png)
+1. Use Node 24+. Copy `.env.example` to `.env` and set `VAULT_KEY` to a securely generated 32-byte hex key, generated for example with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
+2. Set a temporary 12+ character `APP_PASSWORD` and run `node --env-file-if-exists=.env server.mjs user workspace-admin admin`. Repeat with a different password and `reader member` in place of `workspace-admin admin`. Clear the variable.
+3. Run `npm start`, sign in at http://127.0.0.1:3000, encrypt a training note, and grant read access to `reader`. Check the document in a separate browser session. Revoke the grant as the owner.
 
-## Run locally
-
-Requires Node.js 24 or newer. The app uses native HTTP, SQLite and browser JavaScript. It has no npm dependencies.
-
-1. Copy `.env.example` to `.env` and configure any project-specific settings.
-2. Temporarily set the `APP_PASSWORD` environment variable to a unique password of at least 12 characters. Run `node --env-file-if-exists=.env server.mjs user workspace-admin admin`. Remove the password from your shell environment afterward. To provision a reader or standard account, use a different username and the `member` role.
-3. Run `npm start`. Open [http://127.0.0.1:3000](http://127.0.0.1:3000) and sign in.
-4. Select **Load sample data** to populate a labeled sample dashboard. Use **Workspace** in the overview data selector to view live and manually entered records.
-
-## Workflow
-
-Generate a 32-byte hex key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and store it as `VAULT_KEY`. The administrator can create encrypted text documents up to 40,000 characters, then share or revoke access for existing accounts. A member can read explicitly shared documents. Back up the encryption key separately. Titles, sharing metadata and audit events remain readable in the database. The audit trail is an application operational record.
-
-## Architecture and deployment
-
-The browser interface calls a same-origin JSON API. The server validates requests and keeps sessions and account-scoped records in a local SQLite database. SQLite uses WAL mode. Back up the database consistently using SQLite's backup facilities or stop the process before copying the database and its companion files.
-
-Deploy each repository separately under a dedicated non-root service account. Attach persistent storage for `DB_PATH`. Use one Node process per database, a reverse proxy with HTTPS and its public HTTPS origin in `APP_ORIGIN`. Set `COOKIE_SECURE=1` and keep the app bound to loopback when the proxy is on the same host. Enforce proxy request limits and use edge rate limits for Internet-facing deployment. Application login throttling is per Node process and socket peer.
-
-Run `npm test` for the included HTTP regression suite. The optional browser smoke test under `docs/` was run using Playwright and Chromium against an isolated local instance.
-
-Designed together. Engineered with purpose.
+AES-256-GCM protects document content at rest. The server can decrypt it, and the title, account and grant metadata remain visible in SQLite. Back up the database and key separately. Documents are plain text up to 40,000 characters. Revocation cannot retract text already read. `npm test` checks authorization and storage behavior.
