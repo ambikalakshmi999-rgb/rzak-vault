@@ -1,0 +1,134 @@
+{
+  "slug": "rzak-vault",
+  "name": "RZAK Vault",
+  "layout": "vault",
+  "category": "DOCUMENT SECURITY",
+  "heading": "Encrypted workspace",
+  "description": "Store encrypted text documents and grant or revoke read access for named accounts.",
+  "tables": {
+    "documents": {
+      "label": "Documents",
+      "description": "Administrators can add documents and control access. Members can read documents shared with them.",
+      "fields": {
+        "Title": "text",
+        "Owner": "text",
+        "Created": "text"
+      },
+      "readonly": true,
+      "rowActions": [
+        {
+          "id": "read",
+          "label": "Read",
+          "admin": false
+        },
+        {
+          "id": "share",
+          "label": "Share",
+          "fields": {
+            "Recipient": "text"
+          },
+          "admin": true
+        },
+        {
+          "id": "revoke",
+          "label": "Revoke",
+          "fields": {
+            "Recipient": "text"
+          },
+          "admin": true
+        },
+        {
+          "id": "remove",
+          "label": "Delete document",
+          "fields": {
+            "Title confirmation": "text"
+          },
+          "admin": true
+        }
+      ]
+    },
+    "grants": {
+      "label": "Sharing grants",
+      "description": "Review current read access for documents you own.",
+      "fields": {
+        "Document": "text",
+        "Recipient": "text",
+        "Granted": "text"
+      },
+      "readonly": true
+    },
+    "audit": {
+      "label": "Audit trail",
+      "description": "Review recorded security and access events.",
+      "fields": {
+        "Event": "text",
+        "Detail": "text",
+        "Time": "text"
+      },
+      "readonly": true
+    }
+  },
+  "samples": {
+    "documents": [
+      [
+        "Operations handbook",
+        "Sample owner",
+        "Example document"
+      ],
+      [
+        "Release checklist",
+        "Sample owner",
+        "Example document"
+      ]
+    ],
+    "grants": [
+      [
+        "Operations handbook",
+        "Sample reader",
+        "Example grant"
+      ]
+    ],
+    "audit": [
+      [
+        "Share",
+        "Example access grant",
+        "Example observation"
+      ]
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Visible documents",
+      "kind": "documents"
+    },
+    {
+      "label": "Sharing grants",
+      "kind": "grants"
+    },
+    {
+      "label": "Audit entries",
+      "kind": "audit"
+    }
+  ],
+  "report": {
+    "title": "Document access by owner",
+    "kind": "documents",
+    "group": "Owner"
+  },
+  "recent": "documents",
+  "actions": [
+    {
+      "id": "create",
+      "label": "Encrypt document",
+      "kind": "documents",
+      "fields": {
+        "Title": "text",
+        "Content": "document"
+      },
+      "admin": true
+    }
+  ],
+  "identity": "RIZ × ALK26",
+  "tagline": "Two minds. One vision.",
+  "signature": "Designed together. Engineered with purpose."
+}
